@@ -1,0 +1,473 @@
+/* ==========================================================================
+   CatSearch 猫猫搜索 - 样式
+   - 悬浮猫猫按钮：毛玻璃 + 可拖动贴边
+   - 搜索面板：毛玻璃风格，字体/行距跟随酒馆主题
+   - 可选：输入栏毛玻璃美化（body.catsearch-input-glass 开启）
+   ========================================================================== */
+
+:root {
+  --catsearch-blur: 16px;
+}
+
+/* ---------- 悬浮猫猫按钮 ---------- */
+#catsearch-fab {
+  position: fixed;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  outline: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.055);
+  -webkit-backdrop-filter: blur(var(--catsearch-blur, 16px)) saturate(1.2);
+  backdrop-filter: blur(var(--catsearch-blur, 16px)) saturate(1.2);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  cursor: grab;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+#catsearch-fab:hover {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+}
+
+#catsearch-fab.dragging {
+  cursor: grabbing;
+  transform: scale(1.06);
+  transition: none;
+}
+
+#catsearch-fab img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ---------- 搜索面板 ---------- */
+#catsearch-panel {
+  position: fixed;
+  z-index: 2147482999;
+  top: 84px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 24px));
+  max-height: min(72vh, 720px);
+  border: 0;
+  outline: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.055);
+  -webkit-backdrop-filter: blur(var(--catsearch-blur, 16px)) saturate(1.3);
+  backdrop-filter: blur(var(--catsearch-blur, 16px)) saturate(1.3);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+  color: var(--SmartThemeBodyColor, #e5e5e5);
+  font-family: inherit;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#catsearch-panel.open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* 顶部 */
+.catsearch-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 14px 8px;
+}
+
+.catsearch-title {
+  flex: 1;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.catsearch-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.catsearch-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* 搜索框 */
+.catsearch-search {
+  padding: 0 12px 10px;
+}
+
+.catsearch-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  outline: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.catsearch-input-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: none;
+}
+
+.catsearch-search-icon {
+  flex: 0 0 auto;
+  opacity: 0.7;
+}
+
+.catsearch-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.catsearch-input::placeholder {
+  color: inherit;
+  opacity: 0.48;
+}
+
+/* 搜索角色过滤 */
+.catsearch-filters {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 9px;
+}
+
+.catsearch-filter {
+  padding: 4px 11px;
+  border: 0;
+  outline: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+  opacity: 0.58;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.catsearch-filter.active {
+  opacity: 1;
+  background: color-mix(in srgb, var(--SmartThemeQuoteColor, #8ab4f8) 24%, transparent 76%);
+}
+
+/* 结果列表 */
+.catsearch-results {
+  flex: 1;
+  min-height: 80px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 10px 10px;
+}
+
+.catsearch-hint {
+  padding: 22px 12px;
+  text-align: center;
+  opacity: 0.55;
+}
+
+.catsearch-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.catsearch-result:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.catsearch-result-role {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.72em;
+  opacity: 0.9;
+}
+
+.catsearch-result-idx {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  font-size: 0.78em;
+  opacity: 0.45;
+}
+
+.catsearch-result-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.catsearch-result-text mark {
+  background: color-mix(in srgb, var(--SmartThemeQuoteColor, #8ab4f8) 32%, transparent 68%);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+/* 底部 */
+.catsearch-footer {
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 0.78em;
+  opacity: 0.5;
+}
+
+/* 跳转高亮 */
+.catsearch-highlight {
+  animation: catsearch-pulse 1s ease 2;
+}
+
+@keyframes catsearch-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--SmartThemeQuoteColor, #8ab4f8) 45%, transparent 55%); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+/* 移动端 */
+@media screen and (max-width: 640px) {
+  #catsearch-panel {
+    top: auto;
+    right: 10px;
+    bottom: 12px;
+    width: calc(100vw - 20px);
+    max-height: 62vh;
+    border-radius: 18px 18px 14px 14px;
+  }
+}
+
+/* ==========================================================================
+   可选功能：输入栏毛玻璃美化
+   在设置中勾选「输入栏毛玻璃」后，为 body 添加 catsearch-input-glass 类
+   ========================================================================== */
+
+body.catsearch-input-glass #send_form {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-radius: 18px !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+  opacity: 1 !important;
+}
+
+body.catsearch-input-glass #send_form {
+  border: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+body.catsearch-input-glass #form_sheld,
+body.catsearch-input-glass #sheld {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+body.catsearch-input-glass #send_form #send_textarea {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+body.catsearch-input-glass #send_form:hover,
+body.catsearch-input-glass #send_form:focus,
+body.catsearch-input-glass #send_form:focus-within {
+  border: 0 !important;
+  border-top: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+body.catsearch-input-glass #send_form #send_textarea::placeholder {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  opacity: 0 !important;
+}
+
+body.catsearch-input-glass #send_form #send_textarea:placeholder-shown {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%2228%22%3E%3Ctext%20x%3D%2280%22%20y%3D%2220%22%20text-anchor%3D%22middle%22%20fill%3D%22%23bcbcbc%22%20fill-opacity%3D%22.8%22%20font-size%3D%2216%22%20font-family%3D%22Arial%2C%20%27PingFang%20SC%27%2C%20%27Segoe%20UI%20Symbol%27%2C%20sans-serif%22%3E%E2%82%8D%5E%CB%B6-%F0%96%A5%A6-%CB%B5%5E%E2%82%8E%E0%A9%89%3C%2Ftext%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 160px 28px !important;
+}
+
+body.catsearch-input-glass #send_form #send_textarea:not(:placeholder-shown) {
+  background-image: none !important;
+}
+
+body.catsearch-input-glass #top-bar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.catsearch-input-glass #top-settings-holder {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+body.catsearch-input-glass #top-settings-holder .drawer,
+body.catsearch-input-glass #top-settings-holder button {
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+body.catsearch-input-glass #top-settings-holder .drawer-icon {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+body.catsearch-input-glass #top-settings-holder .drawer-icon.openIcon {
+  opacity: 0.95 !important;
+}
+
+@media screen and (max-width: 1000px) {
+  body.catsearch-input-glass #send_form {
+    border-radius: 15px 15px 0 0 !important;
+    border-top: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.catsearch-input-glass #send_form:focus,
+  body.catsearch-input-glass #send_form:focus-within {
+    border: 0 !important;
+    border-top: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.catsearch-input-glass #send_form #send_textarea:placeholder-shown {
+    background-size: 130px 23px !important;
+  }
+}
+
+/* ---------- 扩展设置面板 ---------- */
+.catsearch-settings {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 4%, transparent 96%);
+  color: var(--SmartThemeBodyColor, #e5e5e5);
+  font-family: inherit;
+}
+
+.catsearch-settings-title {
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+.catsearch-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.catsearch-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.catsearch-setting-row > label {
+  flex: 0 0 auto;
+  opacity: 0.9;
+}
+
+.catsearch-range-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.catsearch-range-line input[type="range"] {
+  flex: 1;
+}
+
+.catsearch-setting-row select,
+.catsearch-setting-row button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 0;
+  outline: 0;
+  border-radius: 8px;
+  color: inherit;
+  font-family: inherit;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.catsearch-checks {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.catsearch-checks label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.catsearch-note {
+  margin: 10px 0 0;
+  font-size: 0.82em;
+  line-height: 1.6;
+  opacity: 0.62;
+}
