@@ -175,6 +175,8 @@ async function init() {
   window.addEventListener("resize", onWindowResize);
   document.addEventListener("keydown", onKeydown);
   document.addEventListener("pointerdown", onDocumentPointerDown);
+  document.addEventListener("click", onDocTapFallback, true);
+  document.addEventListener("touchend", onDocTapFallback, true);
 
   registerSettingsPanel();
   log("初始化完成");
@@ -204,7 +206,12 @@ function onKeydown(e) {
 
 function onDocumentPointerDown(e) {
   if (!panel?.classList.contains("open")) return;
-  if (panel.contains(e.target) || (fab && fab.contains(e.target))) return;
+  if (panel.contains(e.target)) return;
+  if (fab) {
+    if (fab.contains(e.target)) return;
+    // 若点击坐标落在猫猫按钮区域（但被上层透明层拦截），交给 onDocTapFallback 统一处理
+    if (isWithinFab(e.clientX, e.clientY)) return;
+  }
   hidePanel();
 }
 
@@ -263,6 +270,41 @@ function removeFab() {
 
 function getFabSize() {
   return getSettings().icon.size;
+}
+
+function isWithinFab(x, y) {
+  if (!fab) return false;
+  const rect = fab.getBoundingClientRect();
+  return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+}
+
+// 兜底：若猫猫按钮上方有透明浮层/边缘手势把事件吃掉，直接在文档捕获阶段按坐标判定，
+// 只要点的是猫猫按钮区域就打开/关闭面板。
+let lastFabTap = 0;
+function onDocTapFallback(e) {
+  if (!fab) return;
+  if (fab.contains(e.target)) return;
+
+  let cx;
+  let cy;
+  if (e.changedTouches && e.changedTouches.length) {
+    cx = e.changedTouches[0].clientX;
+    cy = e.changedTouches[0].clientY;
+  } else if (e.touches && e.touches.length) {
+    cx = e.touches[0].clientX;
+    cy = e.touches[0].clientY;
+  } else {
+    cx = e.clientX;
+    cy = e.clientY;
+  }
+
+  if (!isWithinFab(cx, cy)) return;
+
+  const now = Date.now();
+  if (now - lastFabTap < 400) return;
+  lastFabTap = now;
+
+  togglePanel();
 }
 
 function applyFabPosition() {
@@ -524,7 +566,31 @@ function showPanel() {
   panel.style.opacity = "1";
   panel.style.transform = "none";
   panel.style.pointerEvents = "auto";
+  panel.style.visibility = "visible";
+
+  // 若面板被某些主题/缩放规则挤到屏幕外，强制拉回可见区域
+  const rect = panel.getBoundingClientRect();
+  if (
+    rect.right <= 0 ||
+    rect.left >= window.innerWidth ||
+    rect.bottom <= 0 ||
+    rect.top >= window.innerHeight ||
+    rect.width < 60 ||
+    rect.height < 60
+  ) {
+    panel.style.top = "10vh";
+    panel.style.bottom = "auto";
+    panel.style.left = "5vw";
+    panel.style.right = "auto";
+    panel.style.width = "90vw";
+  }
+
   log("搜索面板已打开");
+  if (typeof toastr !== "undefined") {
+    try {
+      toastr.info("CatSearch 搜索面板已打开", "", { timeOut: 1200 });
+    } catch (_) {}
+  }
   if (searchInput) {
     searchInput.focus();
   }
@@ -536,6 +602,7 @@ function hidePanel() {
   panel.setAttribute("aria-hidden", "true");
   panel.style.opacity = "0";
   panel.style.pointerEvents = "none";
+  panel.style.visibility = "hidden";
 }
 
 // ============================================================
