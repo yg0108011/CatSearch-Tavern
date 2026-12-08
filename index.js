@@ -282,7 +282,7 @@ function onFabClick() {
     dragState.suppressClick = false;
     return;
   }
-  // 键盘 / 无障碍方式激活
+  // 键盘 / 鼠标点击激活
   togglePanel();
 }
 
@@ -312,7 +312,7 @@ function onFabPointerMove(e) {
 
   const dx = e.clientX - dragState.startX;
   const dy = e.clientY - dragState.startY;
-  if (Math.abs(dx) + Math.abs(dy) > 4) {
+  if (Math.abs(dx) + Math.abs(dy) > 10) {
     dragState.moved = true;
   }
 
@@ -339,10 +339,12 @@ function onFabPointerUp(e) {
     saveSettings();
     applyFabPosition();
     dragState.suppressClick = true;
-  } else {
+  } else if (e.pointerType !== "mouse") {
+    // 触屏/触控笔：部分内核可能不派发 click，这里直接打开，并抑制随后的 click
     togglePanel();
     dragState.suppressClick = true;
   }
+  // 鼠标点击交给 click 事件处理，避免和 pointerup 重复触发
 }
 
 // ============================================================
@@ -437,6 +439,7 @@ function showPanel() {
   if (!panel) return;
   panel.classList.add("open");
   panel.setAttribute("aria-hidden", "false");
+  log("搜索面板已打开");
   if (searchInput) {
     searchInput.focus();
   }
