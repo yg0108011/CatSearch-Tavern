@@ -1,0 +1,50 @@
+<div id="catsearch-settings" class="catsearch-settings">
+  <div class="catsearch-settings-title">CatSearch 猫猫搜索</div>
+
+  <label class="catsearch-check">
+    <input type="checkbox" id="catsearch-enabled" checked />
+    <span>启用插件</span>
+  </label>
+
+  <div class="catsearch-setting-row">
+    <label for="catsearch-icon-size">图标大小</label>
+    <div class="catsearch-range-line">
+      <input type="range" id="catsearch-icon-size" min="32" max="72" step="2" />
+      <span id="catsearch-icon-size-val">48px</span>
+    </div>
+  </div>
+
+  <div class="catsearch-setting-row">
+    <label for="catsearch-side">贴边方向</label>
+    <select id="catsearch-side">
+      <option value="right">右侧</option>
+      <option value="left">左侧</option>
+    </select>
+  </div>
+
+  <div class="catsearch-setting-row">
+    <label for="catsearch-blur">毛玻璃模糊</label>
+    <div class="catsearch-range-line">
+      <input type="range" id="catsearch-blur" min="0" max="30" step="1" />
+      <span id="catsearch-blur-val">16px</span>
+    </div>
+  </div>
+
+  <div class="catsearch-setting-row catsearch-checks">
+    <label><input type="checkbox" id="catsearch-search-user" checked /> 搜索用户消息</label>
+    <label><input type="checkbox" id="catsearch-search-ai" checked /> 搜索 AI 消息</label>
+  </div>
+
+  <label class="catsearch-check">
+    <input type="checkbox" id="catsearch-input-glass" />
+    <span>输入栏毛玻璃美化（参考样式，默认关闭）</span>
+  </label>
+
+  <div class="catsearch-setting-row">
+    <button type="button" id="catsearch-reset-pos">重置图标位置</button>
+  </div>
+
+  <p class="catsearch-note">
+    点击聊天窗口边缘的猫猫头像打开搜索；按住拖动可贴边。搜索范围为当前聊天记录。
+  </p>
+</div>
