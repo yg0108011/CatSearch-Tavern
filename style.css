@@ -12,7 +12,8 @@
 /* ---------- 悬浮猫猫按钮 ---------- */
 #catsearch-fab {
   position: fixed;
-  z-index: 2147483000;
+  z-index: 2147483647;
+  pointer-events: auto !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,7 +60,8 @@
 /* ---------- 搜索面板 ---------- */
 #catsearch-panel {
   position: fixed;
-  z-index: 2147482999;
+  z-index: 2147483646;
+  pointer-events: auto;
   top: 84px;
   right: 16px;
   display: flex;
@@ -69,11 +71,11 @@
   border: 0;
   outline: 0;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.055);
+  background: rgba(22, 22, 28, 0.58);
   -webkit-backdrop-filter: blur(var(--catsearch-blur, 16px)) saturate(1.3);
   backdrop-filter: blur(var(--catsearch-blur, 16px)) saturate(1.3);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
-  color: var(--SmartThemeBodyColor, #e5e5e5);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+  color: #ececec;
   font-family: inherit;
   overflow: hidden;
   opacity: 0;
@@ -86,6 +88,13 @@
   opacity: 1;
   transform: none;
   pointer-events: auto;
+}
+
+/* 部分 WebView / 旧内核不支持 backdrop-filter 时，退回更实的底色，避免面板“透明看不见” */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #catsearch-panel {
+    background: rgba(18, 18, 22, 0.94) !important;
+  }
 }
 
 /* 顶部 */
