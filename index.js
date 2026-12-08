@@ -238,7 +238,17 @@ function createFab() {
   fab.appendChild(img);
 
   fab.addEventListener("click", onFabClick);
-  fab.addEventListener("pointerdown", onFabPointerDown);
+
+  // 现代内核走 Pointer Events；旧 WebView（不支持 PointerEvent）走 touch 事件兜底，
+  // 避免手机端「点猫猫没反应」。
+  if (typeof window !== "undefined" && "PointerEvent" in window) {
+    fab.addEventListener("pointerdown", onFabPointerDown);
+  } else {
+    fab.addEventListener("touchstart", onFabTouchStart, { passive: false });
+    fab.addEventListener("touchmove", onFabTouchMove, { passive: false });
+    fab.addEventListener("touchend", onFabTouchEnd);
+    fab.addEventListener("touchcancel", onFabTouchEnd);
+  }
 
   document.body.appendChild(fab);
   applyFabPosition();
@@ -279,7 +289,7 @@ function onFabClick() {
     dragState.suppressClick = false;
     return;
   }
-  // 键盘 / 鼠标点击激活
+  // 键盘 / 无障碍方式激活
   togglePanel();
 }
 
@@ -345,6 +355,67 @@ function onFabPointerUp(e) {
     dragState.suppressClick = true;
   }
   // 鼠标点击交给 click 事件处理，避免和 pointerup 重复触发
+}
+
+function onFabTouchStart(e) {
+  if (e.touches.length !== 1) return;
+  const touch = e.touches[0];
+
+  dragState.active = true;
+  dragState.moved = false;
+  dragState.suppressClick = false;
+  dragState.startX = touch.clientX;
+  dragState.startY = touch.clientY;
+
+  const rect = fab.getBoundingClientRect();
+  dragState.startLeft = rect.left;
+  dragState.startTop = rect.top;
+
+  fab.classList.add("dragging");
+}
+
+function onFabTouchMove(e) {
+  if (!dragState.active || e.touches.length !== 1) return;
+  const touch = e.touches[0];
+
+  const dx = touch.clientX - dragState.startX;
+  const dy = touch.clientY - dragState.startY;
+  if (Math.abs(dx) + Math.abs(dy) > 10) {
+    dragState.moved = true;
+  }
+
+  if (dragState.moved && e.cancelable) {
+    e.preventDefault();
+  }
+
+  const size = getFabSize();
+  const x = clamp(dragState.startLeft + dx, 8, Math.max(8, window.innerWidth - size - 8));
+  const y = clamp(dragState.startTop + dy, 8, Math.max(8, window.innerHeight - size - 8));
+
+  fab.style.left = `${x}px`;
+  fab.style.top = `${y}px`;
+  fab.style.right = "auto";
+}
+
+function onFabTouchEnd(e) {
+  if (!dragState.active) return;
+  dragState.active = false;
+  fab.classList.remove("dragging");
+
+  if (dragState.moved) {
+    const rect = fab.getBoundingClientRect();
+    const settings = getSettings();
+    settings.icon.side =
+      rect.left + rect.width / 2 < window.innerWidth / 2 ? "left" : "right";
+    settings.icon.offsetY = Math.round(rect.top);
+    saveSettings();
+    applyFabPosition();
+    dragState.suppressClick = true;
+  } else {
+    // 轻点：直接打开面板，并抑制随后的 click，避免双触发
+    togglePanel();
+    dragState.suppressClick = true;
+  }
 }
 
 // ============================================================
