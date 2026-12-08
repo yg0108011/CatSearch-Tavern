@@ -239,9 +239,6 @@ function createFab() {
 
   fab.addEventListener("click", onFabClick);
   fab.addEventListener("pointerdown", onFabPointerDown);
-  fab.addEventListener("pointermove", onFabPointerMove);
-  fab.addEventListener("pointerup", onFabPointerUp);
-  fab.addEventListener("pointercancel", onFabPointerUp);
 
   document.body.appendChild(fab);
   applyFabPosition();
@@ -300,11 +297,10 @@ function onFabPointerDown(e) {
   dragState.startTop = rect.top;
 
   fab.classList.add("dragging");
-  try {
-    fab.setPointerCapture(e.pointerId);
-  } catch (err) {
-    // 忽略捕获失败
-  }
+
+  window.addEventListener("pointermove", onFabPointerMove);
+  window.addEventListener("pointerup", onFabPointerUp);
+  window.addEventListener("pointercancel", onFabPointerUp);
 }
 
 function onFabPointerMove(e) {
@@ -329,6 +325,10 @@ function onFabPointerUp(e) {
   if (!dragState.active || !fab) return;
   dragState.active = false;
   fab.classList.remove("dragging");
+
+  window.removeEventListener("pointermove", onFabPointerMove);
+  window.removeEventListener("pointerup", onFabPointerUp);
+  window.removeEventListener("pointercancel", onFabPointerUp);
 
   if (dragState.moved) {
     const rect = fab.getBoundingClientRect();
@@ -387,6 +387,16 @@ function createPanel() {
 
   document.body.appendChild(panel);
 
+  // 不支持 backdrop-filter 的内核，直接给不透明底，避免“打开了但看不见”
+  if (
+    typeof CSS !== "undefined" &&
+    typeof CSS.supports === "function" &&
+    !CSS.supports("backdrop-filter", "blur(1px)") &&
+    !CSS.supports("-webkit-backdrop-filter", "blur(1px)")
+  ) {
+    panel.style.background = "rgba(18, 18, 22, 0.94)";
+  }
+
   searchInput = panel.querySelector("#catsearch-input");
   resultsContainer = panel.querySelector("#catsearch-results");
   filterUser = panel.querySelector("#catsearch-filter-user");
@@ -439,6 +449,10 @@ function showPanel() {
   if (!panel) return;
   panel.classList.add("open");
   panel.setAttribute("aria-hidden", "false");
+  // 内联样式兜底，避免某些 WebView 里 CSS 未生效导致面板透明/不可见
+  panel.style.opacity = "1";
+  panel.style.transform = "none";
+  panel.style.pointerEvents = "auto";
   log("搜索面板已打开");
   if (searchInput) {
     searchInput.focus();
@@ -449,6 +463,8 @@ function hidePanel() {
   if (!panel) return;
   panel.classList.remove("open");
   panel.setAttribute("aria-hidden", "true");
+  panel.style.opacity = "0";
+  panel.style.pointerEvents = "none";
 }
 
 // ============================================================
