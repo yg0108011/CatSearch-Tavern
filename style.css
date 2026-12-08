@@ -335,7 +335,7 @@ body.catsearch-input-glass #send_form #send_textarea::placeholder {
 }
 
 body.catsearch-input-glass #send_form #send_textarea:placeholder-shown {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%2228%22%3E%3Ctext%20x%3D%2280%22%20y%3D%2220%22%20text-anchor%3D%22middle%22%20fill%3D%22%23bcbcbc%22%20fill-opacity%3D%22.8%22%20font-size%3D%2216%22%20font-family%3D%22Arial%2C%20%27PingFang%20SC%27%2C%20%27Segoe%20UI%20Symbol%27%2C%20sans-serif%22%3E%E2%82%8D%5E%CB%B6-%F0%96%A5%A6-%CB%B5%5E%E2%82%8E%E0%A9%89%3C%2Ftext%3E%3C%2Fsvg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%2228%22%3E%3Ctext%20x%3D%2280%22%20y%3D%2220%22%20text-anchor%3D%22middle%22%20fill%3D%22%23bcbcbc%22%20fill-opacity%3D%22.8%22%20font-size%3D%2216%22%20font-family%3D%22Arial%2C%20%27PingFang%20SC%27%2C%20%27Segoe%20UI%20Symbol%27%2C%20sans-serif%22%3E%E2%82%8D%5E%CB%B6-%F0%96%A5%A6-%CB%B5%5E%E2%82%8E%E0%A9%AD%3C%2Ftext%3E%3C%2Fsvg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: 160px 28px !important;
